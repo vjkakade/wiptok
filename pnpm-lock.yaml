@@ -8,17 +8,17 @@ importers:
 
   .: {}
 
-  packages/simmiller:
+  packages/wiptok-core:
     devDependencies:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
 
-  packages/simmiller-vscode:
+  packages/wiptok-vscode:
     dependencies:
-      '@simmiller/core':
+      '@wiptok/core':
         specifier: workspace:^
-        version: link:../simmiller
+        version: link:../wiptok-core
     devDependencies:
       esbuild:
         specifier: 0.28.2

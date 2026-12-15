@@ -1,6 +1,6 @@
 node_modules/
 packages/*/dist/
-packages/simmiller-jetbrains/.gradle/
-packages/simmiller-jetbrains/.intellijPlatform/
-packages/simmiller-jetbrains/build/
+packages/wiptok-jetbrains/.gradle/
+packages/wiptok-jetbrains/.intellijPlatform/
+packages/wiptok-jetbrains/build/
 *.tsbuildinfo

@@ -1,0 +1,30 @@
+<idea-plugin>
+  <id>so.wiptok.jetbrains</id>
+  <name>Wiptok</name>
+  <vendor>Wiptok contributors</vendor>
+  <description><![CDATA[
+    Local-first token estimates and query-aware context pruning for IntelliJ IDEA and Android Studio.
+    Source code stays on the machine and is never uploaded.
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow
+      id="Wiptok"
+      anchor="right"
+      icon="/icons/wiptok.svg"
+      factoryClass="so.wiptok.jetbrains.WiptokToolWindowFactory"/>
+  </extensions>
+
+  <actions>
+    <action
+      id="Wiptok.AnalyzeSelection"
+      class="so.wiptok.jetbrains.WiptokAnalyzeAction"
+      text="Wiptok: Analyze Selection"
+      description="Estimate tokens and prune selected context locally">
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

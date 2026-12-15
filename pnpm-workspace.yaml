@@ -1,3 +1,3 @@
 packages:
-  - "packages/simmiller"
-  - "packages/simmiller-vscode"
+  - "packages/wiptok-core"
+  - "packages/wiptok-vscode"

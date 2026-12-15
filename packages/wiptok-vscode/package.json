@@ -1,0 +1,48 @@
+{
+  "name": "wiptok-vscode",
+  "displayName": "Wiptok",
+  "description": "Local-first token estimates and query-aware context pruning for VS Code.",
+  "version": "0.1.0",
+  "publisher": "wiptok",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "wiptok.openDashboard",
+        "title": "Wiptok: Open Token Dashboard"
+      },
+      {
+        "command": "wiptok.analyzeSelection",
+        "title": "Wiptok: Analyze Current Selection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "wiptok.analyzeSelection",
+          "when": "editorHasSelection",
+          "group": "wiptok"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "pnpm --filter @wiptok/core build && esbuild src/extension.js --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "lint": "node scripts/check-manifest.mjs",
+    "test": "npm run lint && npm run build"
+  },
+  "dependencies": {
+    "@wiptok/core": "workspace:^"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
