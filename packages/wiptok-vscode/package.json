@@ -14,14 +14,34 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "wiptok",
+          "title": "Wiptok",
+          "icon": "./resources/wiptok.svg"
+        }
+      ]
+    },
+    "views": {
+      "wiptok": [
+        {
+          "id": "wiptok.dashboardView",
+          "name": "Token Dashboard",
+          "type": "webview"
+        }
+      ]
+    },
     "commands": [
       {
         "command": "wiptok.openDashboard",
-        "title": "Wiptok: Open Token Dashboard"
+        "title": "Wiptok: Open Token Dashboard",
+        "icon": "./resources/wiptok.svg"
       },
       {
         "command": "wiptok.analyzeSelection",
-        "title": "Wiptok: Analyze Current Selection"
+        "title": "Wiptok: Analyze Current Selection",
+        "icon": "./resources/wiptok.svg"
       }
     ],
     "menus": {
@@ -32,6 +52,23 @@
           "group": "wiptok"
         }
       ]
+    },
+    "view/title": [
+      {
+        "command": "wiptok.openDashboard",
+        "when": "view == wiptok.dashboardView",
+        "group": "navigation"
+      }
+    ],
+    "configuration": {
+      "title": "Wiptok",
+      "properties": {
+        "wiptok.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Wiptok token savings in the status bar."
+        }
+      }
     }
   },
   "scripts": {
