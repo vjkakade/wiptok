@@ -10,4 +10,14 @@ if (-not $code) {
     throw "VS Code CLI 'code' was not found on PATH."
 }
 
-& $code.Source --install-extension $package --force
+$previousNodeOptions = $env:NODE_OPTIONS
+try {
+    $env:NODE_OPTIONS = (@($previousNodeOptions, "--no-deprecation") -join " ").Trim()
+    & $code.Source --install-extension $package --force
+    if ($LASTEXITCODE -ne 0) {
+        throw "VS Code failed to install Wiptok with exit code $LASTEXITCODE."
+    }
+}
+finally {
+    $env:NODE_OPTIONS = $previousNodeOptions
+}
