@@ -1,40 +1,24 @@
 # Wiptok Installation Package
 
-This folder contains the installation SOP and Windows packaging scripts for
-Wiptok. It is intentionally separate from the source packages.
+This folder contains the master SOP, build script, and one self-contained
+installation folder per supported IDE.
 
-## Contents
+## Choose your IDE
 
-- `SOP.md` - tested installation and validation procedure.
-- `build-artifacts.ps1` - builds the VS Code VSIX and JetBrains plugin ZIP.
-- `install-vscode.ps1` - installs the VS Code VSIX.
-- `install-jetbrains.ps1` - installs the JetBrains plugin ZIP.
-- `artifacts/` - generated IDE packages.
+| IDE | Installation folder | Artifact |
+|---|---|---|
+| VS Code | [`vscode/`](vscode/) | `wiptok-vscode-0.1.0.vsix` |
+| IntelliJ IDEA or Android Studio | [`jetbrains/`](jetbrains/) | `wiptok-jetbrains-0.1.0.zip` |
 
-## Install without building
+Start with the [master installation SOP](SOP.md). Then follow the
+step-by-step instructions in your IDE folder.
 
-Use the prebuilt files in `artifacts/`:
+## Files
 
-- VS Code: run **Extensions: Install from VSIX...** and select
-  `wiptok-vscode-0.1.0.vsix`.
-- IntelliJ IDEA/Android Studio: use **Settings > Plugins > Install Plugin from
-  Disk...** and select `wiptok-jetbrains-0.1.0.zip`.
+- [`SOP.md`](SOP.md) - complete installation, validation, and rollback procedure.
+- [`build-artifacts.ps1`](build-artifacts.ps1) - rebuild both IDE packages.
+- [`vscode/`](vscode/) - VS Code package, installer, and instructions.
+- [`jetbrains/`](jetbrains/) - JetBrains package, installer, and instructions.
 
-No standalone `.exe` installer is included.
-
-## Repository locations
-
-- Core package: [`packages/wiptok-core`](../packages/wiptok-core/)
-- VS Code extension: [`packages/wiptok-vscode`](../packages/wiptok-vscode/)
-- JetBrains plugin: [`packages/wiptok-jetbrains`](../packages/wiptok-jetbrains/)
-
-## Artifact format
-
-Wiptok is an IDE extension, not a standalone application. It does not have
-an `.exe` installer:
-
-- VS Code installs a `.vsix` package.
-- IntelliJ IDEA and Android Studio install a `.zip` plugin archive.
-
-Do not use a standalone `.exe` unless a future release explicitly publishes
-one.
+Wiptok is an IDE extension, not a standalone application. There is no
+standalone `.exe` installer.

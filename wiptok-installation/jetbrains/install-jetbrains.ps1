@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$package = Join-Path $PSScriptRoot "artifacts\wiptok-jetbrains-0.1.0.zip"
+$package = Join-Path $PSScriptRoot "wiptok-jetbrains-0.1.0.zip"
 if (-not (Test-Path $package)) {
     throw "JetBrains package not found: $package. Run build-artifacts.ps1 first."
 }

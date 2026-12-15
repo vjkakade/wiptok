@@ -1,8 +1,9 @@
 $ErrorActionPreference = "Stop"
 
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$artifacts = Join-Path $PSScriptRoot "artifacts"
-New-Item -ItemType Directory -Path $artifacts -Force | Out-Null
+$vscodeArtifacts = Join-Path $PSScriptRoot "vscode"
+$jetBrainsArtifacts = Join-Path $PSScriptRoot "jetbrains"
+New-Item -ItemType Directory -Path $vscodeArtifacts, $jetBrainsArtifacts -Force | Out-Null
 
 Push-Location $repoRoot
 try {
@@ -12,7 +13,7 @@ try {
     Push-Location (Join-Path $repoRoot "packages\wiptok-vscode")
     try {
         npx --yes @vscode/vsce@3 package `
-            --out (Join-Path $artifacts "wiptok-vscode-0.1.0.vsix") `
+            --out (Join-Path $vscodeArtifacts "wiptok-vscode-0.1.0.vsix") `
             --allow-missing-repository `
             --no-dependencies
     }
@@ -40,11 +41,13 @@ try {
     }
 
     Copy-Item $jetBrainsArchive.FullName `
-        (Join-Path $artifacts "wiptok-jetbrains-0.1.0.zip") `
+        (Join-Path $jetBrainsArtifacts "wiptok-jetbrains-0.1.0.zip") `
         -Force
 }
 finally {
     Pop-Location
 }
 
-Get-ChildItem $artifacts | Select-Object Name, Length, FullName
+Get-ChildItem $vscodeArtifacts, $jetBrainsArtifacts |
+    Where-Object { $_.PSIsContainer -eq $false } |
+    Select-Object Name, Length, FullName

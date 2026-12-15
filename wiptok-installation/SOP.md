@@ -1,51 +1,44 @@
 # Wiptok Installation SOP
 
-## Scope
+## Purpose
 
-This procedure installs the Wiptok IDE packages for testing in a
-non-production environment.
+Install and validate Wiptok in a test environment without changing source
+files or uploading prompts, source code, or telemetry.
 
-## Package types
+## Supported IDEs
 
-- VS Code: `wiptok-vscode-0.1.0.vsix`
-- IntelliJ IDEA/Android Studio:
-  `wiptok-jetbrains-0.1.0.zip`
-- No standalone `.exe` is provided.
+| IDE | Package | Instructions |
+|---|---|---|
+| VS Code | `wiptok-vscode-0.1.0.vsix` | [`vscode/README.md`](vscode/README.md) |
+| IntelliJ IDEA or Android Studio | `wiptok-jetbrains-0.1.0.zip` | [`jetbrains/README.md`](jetbrains/README.md) |
 
-## Prerequisites
+## Common prerequisites
 
 - Windows 10 or Windows 11
-- VS Code 1.95 or newer, or IntelliJ IDEA/Android Studio 2024.2 or newer
+- The target IDE installed
+- A local copy of this repository
+- Permission to install IDE extensions
+
+For source builds, also install:
+
 - Node.js 22.13 or newer
 - pnpm 10.14.0
-- Java 21 for the JetBrains build
-- Gradle 9.2.1 for the JetBrains build
+- Java 21
+- Gradle 9.2.1
 
-## Option A: Use the prebuilt packages
+## Option A: Install a prebuilt package
 
-No development tools are required for this option.
+No Node.js, pnpm, Java, or Gradle installation is required.
 
-### Install in VS Code
+1. Open the folder for your IDE:
+   - [`vscode/`](vscode/)
+   - [`jetbrains/`](jetbrains/)
+2. Read the IDE-specific `README.md`.
+3. Follow every numbered installation step.
+4. Complete the validation checklist.
+5. Record the IDE version and test result.
 
-1. Open VS Code.
-2. Press `Ctrl+Shift+P`.
-3. Run **Extensions: Install from VSIX...**.
-4. Select
-   `wiptok-installation\artifacts\wiptok-vscode-0.1.0.vsix`.
-5. Restart VS Code.
-
-### Install in IntelliJ IDEA or Android Studio
-
-1. Open **Settings > Plugins**.
-2. Select the gear icon.
-3. Choose **Install Plugin from Disk...**.
-4. Select
-   `wiptok-installation\artifacts\wiptok-jetbrains-0.1.0.zip`.
-5. Restart the IDE.
-
-## Option B: Build the packages from source
-
-This option requires the prerequisites above.
+## Option B: Build both packages from source
 
 From the repository root:
 
@@ -53,62 +46,40 @@ From the repository root:
 .\wiptok-installation\build-artifacts.ps1
 ```
 
-The script writes:
+The script:
 
-- `wiptok-installation\artifacts\wiptok-vscode-0.1.0.vsix`
-- `wiptok-installation\artifacts\wiptok-jetbrains-0.1.0.zip`
+1. Runs the Wiptok core tests.
+2. Runs the VS Code manifest and build checks.
+3. Builds `vscode\wiptok-vscode-0.1.0.vsix`.
+4. Runs the JetBrains plugin checks and tests.
+5. Builds `jetbrains\wiptok-jetbrains-0.1.0.zip`.
 
-You can then install them using the steps in Option A.
+## Validation checklist
 
-## Automated install scripts
+For both IDEs:
 
-From the repository root:
-
-```powershell
-.\wiptok-installation\install-vscode.ps1
-```
-
-The VS Code script installs the VSIX through the `code` CLI.
-
-```powershell
-.\wiptok-installation\install-jetbrains.ps1
-```
-
-The JetBrains script locates the IDE and displays the exact package path.
-JetBrains requires the plugin ZIP to be selected through its UI.
-
-## Functional validation
-
-1. Restart the IDE after installation.
-2. Open a source file with at least ten lines.
-3. Select several lines.
-4. In VS Code, press `Ctrl+Shift+P` and run
-   **Wiptok: Analyze Current Selection**.
-5. In JetBrains, run **Wiptok: Analyze Selection**.
-6. Confirm the result shows input tokens, estimated tokens, saved tokens, and
-   reduction.
-7. Open **Wiptok: Open Token Dashboard** in VS Code or the **Wiptok**
-   tool window in JetBrains.
-8. Confirm the selected source remains unchanged.
-9. Confirm no source code or telemetry is uploaded.
-
-## Automated checks
-
-```powershell
-pnpm --filter @wiptok/core test
-pnpm --filter wiptok-vscode test
-```
-
-For JetBrains:
-
-```powershell
-cd packages\wiptok-jetbrains
-node scripts\check-plugin.mjs
-gradle clean buildPlugin
-```
+- [ ] Wiptok is listed as installed and enabled.
+- [ ] The Wiptok command or tool window appears.
+- [ ] A sample selection is analyzed without changing the source.
+- [ ] Input tokens, estimated output tokens, saved tokens, and reduction appear.
+- [ ] The dashboard or tool window shows the result.
+- [ ] No source code or telemetry leaves the machine.
+- [ ] The exact source can be recovered by the core API.
 
 ## Rollback
 
 - VS Code: uninstall **Wiptok** from the Extensions view.
-- JetBrains: uninstall **Wiptok** from **Settings > Plugins**.
-- Remove generated packages from `wiptok-installation\artifacts`.
+- IntelliJ IDEA or Android Studio: uninstall **Wiptok** from
+  **Settings > Plugins**.
+- Delete generated package files only if they are no longer needed.
+
+## Escalation
+
+Record:
+
+- IDE name and version;
+- operating system version;
+- package filename;
+- exact step where the failure occurred;
+- complete error text;
+- whether the source build or prebuilt package was used.
