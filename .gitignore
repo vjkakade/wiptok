@@ -1,0 +1,6 @@
+node_modules/
+packages/*/dist/
+packages/simmiller-jetbrains/.gradle/
+packages/simmiller-jetbrains/.intellijPlatform/
+packages/simmiller-jetbrains/build/
+*.tsbuildinfo

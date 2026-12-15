@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simmiller — local token dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">LOCAL-FIRST · OPEN SOURCE</p>
+        <h1>Know what your context will cost before it reaches a model.</h1>
+        <p class="intro">
+          Simmiller estimates input and output tokens, keeps the lines relevant
+          to your query, and retains exact source for recovery.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <div class="controls">
+          <label for="query">What are you trying to answer?</label>
+          <input id="query" type="text" placeholder="Why did the payment request fail?">
+
+          <div class="control-row">
+            <div>
+              <label for="level">Pruning level</label>
+              <select id="level">
+                <option value="conservative">Conservative</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="aggressive">Aggressive</option>
+              </select>
+            </div>
+            <p class="basis">Estimates are <strong>inferred</strong>, not provider usage.</p>
+          </div>
+
+          <label for="source">Context</label>
+          <textarea id="source" rows="14" spellcheck="false" placeholder="Paste logs, files, diffs, JSON, or tool output…"></textarea>
+          <button id="analyze" type="button">Analyze context</button>
+        </div>
+
+        <div class="results" aria-live="polite">
+          <div class="metrics">
+            <article>
+              <span>Input tokens</span>
+              <strong id="input-tokens">0</strong>
+            </article>
+            <article>
+              <span>Estimated use</span>
+              <strong id="output-tokens">0</strong>
+            </article>
+            <article class="savings">
+              <span>Tokens saved</span>
+              <strong id="saved-tokens">0</strong>
+            </article>
+            <article>
+              <span>Reduction</span>
+              <strong id="reduction">0%</strong>
+            </article>
+          </div>
+
+          <div class="status" id="status">Paste context to begin.</div>
+          <label for="output">Candidate context</label>
+          <textarea id="output" rows="14" readonly placeholder="The selected context appears here."></textarea>
+
+          <details>
+            <summary>Recent local runs</summary>
+            <div id="history" class="history">No runs yet.</div>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        No account. No telemetry. No prompt upload. Everything runs in this browser.
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
