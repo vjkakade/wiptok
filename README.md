@@ -57,6 +57,9 @@ No standalone `.exe` installer is provided because Wiptok is an IDE plugin.
 See the [installation SOP](wiptok-installation/SOP.md) for source builds,
 validation, and rollback.
 
+For one downloadable document, use the
+[combined Wiptok installation guide](wiptok-installation/WIPTOK-INSTALLATION-GUIDE.pdf).
+
 ## How it works
 
 Wiptok reads your query and selected context, scores lines by relevance, keeps
