@@ -11,6 +11,17 @@ Simmiller. It is intentionally separate from the source packages.
 - `install-jetbrains.ps1` - installs the JetBrains plugin ZIP.
 - `artifacts/` - generated IDE packages.
 
+## Install without building
+
+Use the prebuilt files in `artifacts/`:
+
+- VS Code: run **Extensions: Install from VSIX...** and select
+  `simmiller-vscode-0.1.0.vsix`.
+- IntelliJ IDEA/Android Studio: use **Settings > Plugins > Install Plugin from
+  Disk...** and select `simmiller-jetbrains-0.1.0.zip`.
+
+No standalone `.exe` installer is included.
+
 ## Repository locations
 
 - Core package: [`packages/simmiller`](../packages/simmiller/)
