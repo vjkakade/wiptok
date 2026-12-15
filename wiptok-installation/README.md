@@ -20,6 +20,7 @@ step-by-step instructions in your IDE folder.
   PDF containing the master SOP and both IDE guides.
 - [`WIPTOK-INSTALLATION-GUIDE.md`](WIPTOK-INSTALLATION-GUIDE.md) - editable
   source for the combined PDF.
+- [`TEST-TEAM-EMAIL.md`](TEST-TEAM-EMAIL.md) - ready-to-send TEST release email.
 - [`build-artifacts.ps1`](build-artifacts.ps1) - rebuild both IDE packages.
 - [`vscode/`](vscode/) - VS Code package, installer, and instructions.
 - [`jetbrains/`](jetbrains/) - JetBrains package, installer, and instructions.
